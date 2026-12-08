@@ -107,7 +107,7 @@ export default function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
             aria-controls="command-results"
             aria-activedescendant={results[cursor] ? `cmd-${cursor}` : undefined}
           />
-          <kbd className="rounded-sm border border-line px-1 text-[10px] text-fg-dim">esc</kbd>
+          <kbd className="rounded-sm border border-line px-1 text-[11px] text-fg-dim">esc</kbd>
         </div>
 
         <ul id="command-results" role="listbox" className="max-h-80 overflow-y-auto py-1 font-mono text-[13px]">
@@ -123,12 +123,12 @@ export default function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                 i === cursor ? 'bg-ink-800 text-fg' : 'text-fg-muted'
               }`}
             >
-              <span className="text-[11px] text-fg-dim">{item.group}</span>
+              <span className="text-xs text-fg-dim">{item.group}</span>
               <span className="truncate">
                 {item.label}
                 {item.label === 'copy email' && copied && <span className="ml-2 text-syn-str">copied</span>}
               </span>
-              <span className="truncate text-[11px] text-fg-dim">{item.hint}</span>
+              <span className="truncate text-xs text-fg-dim">{item.hint}</span>
             </li>
           ))}
           {results.length === 0 && (

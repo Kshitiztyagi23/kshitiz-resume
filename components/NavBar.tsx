@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { resumeHref, sections } from '@/lib/site'
+import { channelStyle, resumeHref, sections } from '@/lib/site'
 
 interface NavBarProps {
   onOpenCommand: () => void
@@ -33,18 +33,16 @@ export default function NavBar({ onOpenCommand }: NavBarProps) {
         </a>
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Sections">
-          {sections.map((s, i) => (
+          {sections.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
               aria-current={active === s.id ? 'location' : undefined}
-              className={`font-mono text-xs transition-colors ${
-                active === s.id ? 'text-accent' : 'text-fg-dim hover:text-fg'
+              style={channelStyle(s.id)}
+              className={`text-sm transition-colors ${
+                active === s.id ? 'text-accent' : 'text-fg-muted hover:text-fg'
               }`}
             >
-              <span className={active === s.id ? 'text-accent' : 'text-line-strong'}>
-                {String(i + 1).padStart(2, '0')}
-              </span>{' '}
               {s.label}
             </a>
           ))}
@@ -54,16 +52,16 @@ export default function NavBar({ onOpenCommand }: NavBarProps) {
           <button
             type="button"
             onClick={onOpenCommand}
-            className="hidden h-8 items-center gap-2 rounded border border-line px-2 font-mono text-[11px] text-fg-dim transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
+            className="hidden h-8 items-center gap-2 rounded border border-line px-2 font-mono text-xs text-fg-dim transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
           >
             search
-            <kbd className="rounded-sm border border-line px-1 text-[10px] text-fg-muted">⌘K</kbd>
+            <kbd className="rounded-sm border border-line px-1 text-[11px] text-fg-muted">⌘K</kbd>
           </button>
           <a
             href={resumeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-8 items-center rounded border border-line px-2 font-mono text-[11px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
+            className="hidden h-8 items-center rounded border border-line px-2 font-mono text-xs text-fg-muted transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
           >
             cv.pdf
           </a>
@@ -72,7 +70,7 @@ export default function NavBar({ onOpenCommand }: NavBarProps) {
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="inline-flex h-8 items-center rounded border border-line px-2 font-mono text-[11px] text-fg-muted lg:hidden"
+            className="inline-flex h-8 items-center rounded border border-line px-2 font-mono text-xs text-fg-muted lg:hidden"
           >
             {menuOpen ? 'close' : 'menu'}
           </button>
@@ -82,14 +80,13 @@ export default function NavBar({ onOpenCommand }: NavBarProps) {
       {menuOpen && (
         <nav id="mobile-nav" className="border-t border-line bg-ink-950 lg:hidden" aria-label="Sections">
           <ul className="mx-auto max-w-frame px-5 py-2 sm:px-8">
-            {sections.map((s, i) => (
+            {sections.map((s) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex gap-3 py-2 font-mono text-sm text-fg-muted hover:text-fg"
+                  className="flex py-2 text-base text-fg-muted hover:text-fg"
                 >
-                  <span className="text-fg-dim">{String(i + 1).padStart(2, '0')}</span>
                   {s.label}
                 </a>
               </li>

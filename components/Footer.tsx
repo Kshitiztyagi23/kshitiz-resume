@@ -23,12 +23,9 @@ export default function Footer() {
 
   return (
     <footer id="contact">
-      <Frame className="grid grid-cols-12 gap-x-8 gap-y-10 py-20 md:py-28">
+      <Frame className="grid grid-cols-12 gap-x-8 gap-y-10 pt-28 pb-20 md:pt-40 md:pb-28">
         <div className="col-span-12 lg:col-span-7">
-          <p className="font-mono text-xs text-fg-dim">
-            <span className="text-accent">$</span> contact --open
-          </p>
-          <h2 className="mt-4 font-mono text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-[44px]">
+          <h2 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-fg sm:text-5xl">
             Hiring for SDE, data science or analytics?
           </h2>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-fg-muted">
@@ -37,7 +34,7 @@ export default function Footer() {
         </div>
 
         <div className="col-span-12 lg:col-span-5 lg:pt-12">
-          <dl className="divide-y divide-line border-y border-line font-mono text-[13px]">
+          <dl className="font-mono text-[13px]">
             <div className="grid grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-3 py-3">
               <dt className="text-fg-dim">email</dt>
               <dd className="truncate">
@@ -49,7 +46,7 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="font-mono text-[11px] text-fg-dim hover:text-fg"
+                  className="font-mono text-xs text-fg-dim hover:text-fg"
                   aria-live="polite"
                 >
                   {copied ? <span className="text-syn-str">copied</span> : 'copy'}
@@ -64,7 +61,7 @@ export default function Footer() {
                     {l.v}
                   </a>
                 </dd>
-                <dd className="text-[11px] text-fg-dim" aria-hidden="true">
+                <dd className="text-xs text-fg-dim" aria-hidden="true">
                   ↗
                 </dd>
               </div>
@@ -73,8 +70,8 @@ export default function Footer() {
         </div>
       </Frame>
 
-      <div className="border-t border-line">
-        <Frame className="flex flex-col gap-2 py-6 font-mono text-[11px] text-fg-dim sm:flex-row sm:justify-between">
+      <div>
+        <Frame className="flex flex-col gap-2 py-6 font-mono text-xs text-fg-dim sm:flex-row sm:justify-between">
           <span>
             © {new Date().getFullYear()} {personal.name} · IIT Kanpur
           </span>

@@ -9,34 +9,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // "Fluorescence": indigo field, DAPI-blue for interaction, magenta for data signal
         ink: {
-          950: '#0B0D0F', // page
-          900: '#101316', // panel
-          850: '#14181C', // panel header / hover
-          800: '#1A1F24', // raised
+          950: '#0E1222', // page
+          900: '#141A2D', // panel
+          850: '#192036', // panel header / hover
+          800: '#1F2740', // raised
         },
         line: {
-          DEFAULT: '#252B31',
-          strong: '#363E46',
+          DEFAULT: '#283050',
+          strong: '#3A4468',
         },
         fg: {
-          DEFAULT: '#E4E7EA',
-          muted: '#A3ABB3',
-          dim: '#7C858E',
+          DEFAULT: '#E6E9F5',
+          muted: '#BAC1DC',
+          dim: '#9CA5C7',
         },
+        // Set per section from lib/site.ts `channels`; defaults to DAPI blue in app/globals.css
         accent: {
-          DEFAULT: '#FF6A1A',
-          dim: '#C9561A',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          dim: 'rgb(var(--accent-dim) / <alpha-value>)',
         },
         // Syntax-style accents, used only for values inside terminal blocks
         syn: {
-          str: '#9CC28A',
-          num: '#E0B05C',
+          str: '#8EDBA9',
+          num: '#F27BB8',
         },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
         sm: '2px',

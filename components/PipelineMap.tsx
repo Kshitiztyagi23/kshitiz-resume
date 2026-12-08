@@ -131,7 +131,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
   return (
     <div className="rounded border border-line bg-ink-950">
       {/* Title bar */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-3 py-2 font-mono text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-3 py-2 font-mono text-xs">
         <span className="text-fg-muted">
           <span className="text-fg-dim">arch://</span>
           {name}
@@ -165,7 +165,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
                       markerUnits="userSpaceOnUse"
                       orient="auto"
                     >
-                      <path d="M0,0 L8,4 L0,8 z" fill={state === 'lit' ? '#FF6A1A' : '#4A535C'} />
+                      <path d="M0,0 L8,4 L0,8 z" fill={state === 'lit' ? '#F27BB8' : '#3E4870'} />
                     </marker>
                   ))}
                 </defs>
@@ -178,7 +178,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
                       <path
                         d={d}
                         fill="none"
-                        stroke={on ? '#FF6A1A' : '#4A535C'}
+                        stroke={on ? '#F27BB8' : '#3E4870'}
                         strokeWidth={on ? 1.5 : 1}
                         strokeDasharray={back ? '4 4' : undefined}
                         markerEnd={`url(#${markerId}-${on ? 'lit' : 'idle'})`}
@@ -191,7 +191,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
                           textAnchor="middle"
                           className="font-mono"
                           fontSize="10"
-                          fill={on ? '#FF6A1A' : '#7C858E'}
+                          fill={on ? '#F27BB8' : '#9CA5C7'}
                         >
                           {e.label}
                         </text>
@@ -223,7 +223,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
                     }`}
                     style={{ left: x, top: y, width: nodeW, height: NODE_H }}
                   >
-                    <span className={`font-mono text-[10px] leading-none ${active ? 'text-accent' : 'text-fg-dim'}`}>
+                    <span className={`font-mono text-[11px] leading-none ${active ? 'text-accent' : 'text-fg-dim'}`}>
                       {KIND[s.kind]}
                     </span>
                     <span className="font-mono text-[12px] leading-tight text-fg line-clamp-2">{s.label}</span>
@@ -250,7 +250,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
                 }`}
               >
                 <span className={active ? 'text-accent' : 'text-fg-dim'}>{String(i + 1).padStart(2, '0')}</span>
-                <span className="w-10 shrink-0 text-[10px] text-fg-dim">{KIND[s.kind]}</span>
+                <span className="w-10 shrink-0 text-[11px] text-fg-dim">{KIND[s.kind]}</span>
                 <span>{s.label}</span>
               </button>
             </li>
@@ -261,7 +261,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
       {/* Stage inspector */}
       <div className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0" aria-live="polite">
-          <div className="font-mono text-[11px] text-fg-dim">
+          <div className="font-mono text-xs text-fg-dim">
             stage {String(selectedIndex + 1).padStart(2, '0')}/{String(ordered.length).padStart(2, '0')}
             <span className="mx-2 text-line-strong">|</span>
             <span className="text-accent">{KIND[selected.kind]}</span>
@@ -269,7 +269,7 @@ export default function PipelineMap({ pipeline, name }: Props) {
           <div className="mt-1 font-mono text-sm font-medium text-fg">{selected.label}</div>
           <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-fg-muted">{selected.detail}</p>
         </div>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-3 gap-y-1 font-mono text-[11px] sm:max-w-[260px]">
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-3 gap-y-1 font-mono text-xs sm:max-w-[260px]">
           <dt className="text-fg-dim">in</dt>
           <dd className="text-fg-muted">{inputs.length ? inputs.join(', ') : '—'}</dd>
           <dt className="text-fg-dim">out</dt>

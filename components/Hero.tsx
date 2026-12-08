@@ -1,11 +1,13 @@
 import { personal } from '@/lib/content'
 import { resumeHref } from '@/lib/site'
 import { Frame } from '@/components/ui'
+import SignalField from '@/components/SignalField'
 
 export default function Hero() {
   return (
-    <section id="top" className="border-b border-line pt-32 md:pt-44">
-      <Frame className="grid grid-cols-12 gap-x-8 gap-y-10 pb-20 md:pb-28">
+    <section id="top" className="relative overflow-hidden pt-32 md:pt-44">
+      <SignalField />
+      <Frame className="relative grid grid-cols-12 gap-x-8 gap-y-10 pb-20 md:pb-28">
         <div className="col-span-12 lg:col-span-9">
           <p className="font-mono text-xs text-fg-dim">
             <span className="text-accent">kshitiz@iitk</span>:~$ whoami
@@ -22,7 +24,7 @@ export default function Hero() {
         </div>
 
         <div className="col-span-12 flex flex-col justify-end gap-5 lg:col-span-3">
-          <p className="flex items-center gap-2 font-mono text-[11px] text-fg-muted">
+          <p className="flex items-center gap-2 font-mono text-xs text-fg-muted">
             <span className="h-1.5 w-1.5 bg-syn-str" aria-hidden="true" />
             {personal.status} · graduating 2027
           </p>

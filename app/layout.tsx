@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Schibsted_Grotesk, Azeret_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const mono = Azeret_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
 })
 
 export const viewport: Viewport = {
-  themeColor: '#0B0D0F',
+  themeColor: '#0E1222',
 }
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`scroll-smooth ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   )
